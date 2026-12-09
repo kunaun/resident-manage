@@ -119,10 +119,10 @@ begin
     for member in
       select hm.user_id
       from public.house_memberships hm
-      join public.notification_preferences np on np.user_id = hm.user_id
+      left join public.notification_preferences np on np.user_id = hm.user_id
       where hm.house_id = new.house_id
         and hm.status = 'active'
-        and np.vehicle_entry_enabled = true
+        and coalesce(np.vehicle_entry_enabled, true) = true
     loop
       insert into public.notifications
         (village_id, user_id, notification_type, title, body, related_entity_type, related_entity_id)
@@ -148,10 +148,10 @@ begin
     for member in
       select hm.user_id
       from public.house_memberships hm
-      join public.notification_preferences np on np.user_id = hm.user_id
+      left join public.notification_preferences np on np.user_id = hm.user_id
       where hm.house_id = new.house_id
         and hm.status = 'active'
-        and np.visitor_arrival_enabled = true
+        and coalesce(np.visitor_arrival_enabled, true) = true
     loop
       insert into public.notifications
         (village_id, user_id, notification_type, title, body, related_entity_type, related_entity_id)
