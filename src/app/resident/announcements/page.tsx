@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { Megaphone, ChevronLeft } from "lucide-react";
+const notices = [
+ {id:1,category:"ประกาศหมู่บ้าน",title:"แจ้งกำหนดการประชุมและข่าวสารหมู่บ้าน",body:"ตัวอย่างรายการประกาศ สำหรับแสดงข่าวสารที่สำนักงานหรือกรรมการเผยแพร่ถึงลูกบ้าน",audience:"ทุกโซน",date:"ตัวอย่างข้อมูล"},
+ {id:2,category:"แจ้งเตือน",title:"โปรดตรวจสอบข้อมูลสมาชิกและเบอร์ติดต่อ",body:"กรุณาตรวจสอบข้อมูลสมาชิกในครัวเรือนให้เป็นปัจจุบัน",audience:"ทุกโซน",date:"ตัวอย่างข้อมูล"},
+ {id:3,category:"กิจกรรม",title:"ข่าวสารกิจกรรมประจำชุมชน",body:"รายละเอียดกิจกรรมจะแสดงในหน้านี้",audience:"โซน 1",date:"ตัวอย่างข้อมูล"}
+];
+export default function AnnouncementsPage(){return <main className="mx-auto min-h-screen max-w-3xl p-5"><Link href="/" className="flex items-center text-sm text-brand-700"><ChevronLeft size={18}/> กลับหน้าหลัก</Link><div className="mt-6 flex items-center gap-3"><span className="rounded-full bg-brand-50 p-3 text-brand-700"><Megaphone/></span><div><h1 className="text-2xl font-bold">ประกาศหมู่บ้าน</h1><p className="text-sm text-gray-500">ข่าวสารจากสำนักงานและคณะกรรมการ</p></div></div><div className="mt-6 space-y-3">{notices.map(n=><article key={n.id} className="rounded-2xl bg-white p-5 shadow-sm"><div className="flex justify-between gap-3"><span className="text-xs font-semibold text-brand-700">{n.category}</span><span className="text-xs text-gray-400">{n.audience}</span></div><h2 className="mt-2 font-bold">{n.title}</h2><p className="mt-2 text-sm leading-6 text-gray-600">{n.body}</p><p className="mt-3 text-xs text-gray-400">{n.date}</p></article>)}</div><p className="mt-5 text-xs text-gray-400">ข้อมูลที่แสดงเป็นตัวอย่างเท่านั้น ยังไม่ได้เชื่อมฐานข้อมูลจริง</p></main>}
